@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K22RCXFKZC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K22RCXFKZC');
+  </script>
+
+  <meta charset="utf-8">
+  <title>Citas Psicológicas – UPeU</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="cita psicológica, consulta psicológica universitaria, ubicación cita UPeU, rutas entrevista" name="keywords">
+  <meta content="Sistema de consulta de citas psicológicas y rutas de entrevista para estudiantes de la Universidad Peruana Unión, sede Juliaca." name="description">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="../../lib/animate/animate.min.css" rel="stylesheet">
+  <link href="../../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="../../css/bootstrap.min.css" rel="stylesheet">
+
+
+  <!-- Template Stylesheet -->
+  <link href="../../css/style.css" rel="stylesheet">
+
+<style>
+  .bg-breadcrumb { position: relative; overflow: hidden; }
+  .bg-breadcrumb::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45));
+  }
+  .bg-breadcrumb .display-3{
+    letter-spacing:.5px;
+    text-shadow:0 8px 24px rgba(0,0,0,.35);
+    animation:fadeUp .8s ease both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .gmaps-cta{ position: static !important; right:auto !important; bottom:auto !important; }
+  .small-muted { font-size: .95rem; color: #64748b; line-height: 1.55; }
+
+  #consultas .card{
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:22px;
+    box-shadow:0 18px 40px rgba(15,23,42,.08);
+    overflow:hidden;
+  }
+
+  #consultas .card h5{
+    font-weight:800;
+    color:#0f172a;
+    font-size:1.55rem;
+  }
+
+  #dniInput{
+    min-height:52px;
+    border-radius:14px;
+    font-size:1rem;
+  }
+
+  #btnBuscarDNI{
+    min-height:52px;
+    border-radius:14px;
+    font-weight:800;
+    font-size:1rem;
+    background:linear-gradient(135deg,#06b6d4,#0ea5e9);
+    border:none;
+  }
+
+  .crm-public-hero{
+    border-radius:20px;
+    padding:18px 18px 16px;
+    background:linear-gradient(135deg,#eff6ff,#ecfeff);
+    border:1px solid rgba(14,116,144,.14);
+    margin-top:18px;
+    margin-bottom:16px;
+  }
+
+  .crm-public-name{
+    font-size:1.25rem;
+    font-weight:800;
+    color:#0f172a;
+  }
+
+  .crm-public-meta{
+    color:#0f172a;
+    margin-top:5px;
+    font-weight:500;
+  }
+
+  .crm-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border-radius:999px;
+    padding:.38rem .8rem;
+    font-size:.83rem;
+    font-weight:800;
+  }
+
+  .crm-badge-primary{ background:#0ea5e9; color:#fff; }
+  .crm-badge-success{ background:#16a34a; color:#fff; }
+  .crm-badge-warn{ background:#f59e0b; color:#fff; }
+  .crm-badge-soft{ background:#e2e8f0; color:#334155; }
+
+  .crm-banner{
+    border-radius:18px;
+    padding:14px 16px;
+    border:1px solid rgba(15,23,42,.08);
+    margin-top:14px;
+    margin-bottom:14px;
+  }
+  .crm-banner-title{ font-weight:800; margin-bottom:4px; }
+  .crm-banner-text{ color:#475569; }
+  .crm-banner-success{ background:#ecfdf5; border-color:#bbf7d0; }
+  .crm-banner-warn{ background:#fff7ed; border-color:#fed7aa; }
+  .crm-banner-danger{ background:#fef2f2; border-color:#fecaca; }
+
+  .crm-box{
+    border-radius:18px;
+    border:1px solid rgba(15,23,42,.08);
+    background:#fff;
+    overflow:hidden;
+    box-shadow:0 12px 28px rgba(15,23,42,.06);
+    margin-top:16px;
+  }
+
+  .crm-box-head{
+    padding:14px 16px;
+    background:#f8fafc;
+    border-bottom:1px solid rgba(15,23,42,.08);
+  }
+
+  .crm-box-title{
+    font-weight:800;
+    color:#0f172a;
+    margin:0;
+  }
+
+  .crm-box-sub{
+    margin-top:4px;
+    color:#64748b;
+    font-size:.92rem;
+  }
+
+  .crm-box-body{
+    padding:16px;
+  }
+
+  .crm-list{
+    margin:0;
+    padding-left:1.1rem;
+    line-height:1.55;
+    color:#0f172a;
+  }
+
+  .crm-list li{ margin-bottom:6px; }
+
+  .crm-steps{
+    display:grid;
+    gap:18px;
+    margin-top:16px;
+  }
+
+  .crm-step{
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:18px;
+    background:#fff;
+    box-shadow:0 12px 26px rgba(15,23,42,.05);
+    overflow:hidden;
+  }
+
+  .crm-step-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:14px;
+    padding:16px 16px 12px;
+  }
+
+  .crm-step-title{
+    font-weight:800;
+    font-size:1.08rem;
+    color:#0f172a;
+  }
+
+  .crm-step-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    padding:0 16px 12px;
+  }
+
+  .crm-label{
+    display:block;
+    font-size:.83rem;
+    color:#64748b;
+    margin-bottom:4px;
+    font-weight:700;
+  }
+
+  .crm-step-actions{
+    padding:0 16px 16px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  .crm-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:12px;
+    padding:.82rem 1rem;
+    font-weight:800;
+    text-decoration:none;
+    cursor:pointer;
+  }
+
+  .crm-btn-primary{
+    background:#0ea5e9;
+    color:#fff;
+  }
+
+  .crm-btn-success{
+    background:#16a34a;
+    color:#fff;
+  }
+
+  .crm-btn-outline{
+    background:#fff;
+    color:#0f172a;
+    border:1px solid rgba(15,23,42,.12);
+  }
+
+  .crm-btn-disabled{
+    opacity:.55;
+    cursor:not-allowed;
+  }
+
+  .crm-collapse{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .35s ease, opacity .25s ease;
+  }
+
+  .crm-collapse.open{
+    opacity:1;
+  }
+
+  .crm-detail{
+    border-top:1px solid rgba(15,23,42,.08);
+    padding:16px;
+    background:#fcfdff;
+  }
+
+  .crm-media{
+    width:100%;
+    aspect-ratio:16/9;
+    border-radius:16px;
+    overflow:hidden;
+    background:#0f172a;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(15,23,42,.08);
+  }
+
+  .crm-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .crm-media-loading{
+    position:relative;
+  }
+
+  .crm-media-loading::before{
+    content:"";
+    width:42px;
+    height:42px;
+    border-radius:999px;
+    border:4px solid rgba(255,255,255,.2);
+    border-top-color:#fff;
+    animation:crmspin 1s linear infinite;
+    position:absolute;
+  }
+
+  @keyframes crmspin{ to{ transform:rotate(360deg); } }
+
+  .crm-help{
+    margin-top:12px;
+    color:#475569;
+    font-size:.94rem;
+  }
+
+  .crm-detail-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:14px;
+  }
+
+  .crm-chip{
+    display:inline-flex;
+    align-items:center;
+    border-radius:999px;
+    padding:.6rem .9rem;
+    background:#f8fafc;
+    border:1px solid rgba(15,23,42,.08);
+    color:#0f172a;
+    font-weight:700;
+  }
+
+  .crm-dup{
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid rgba(15,23,42,.08);
+    background:#fff;
+    box-shadow:0 12px 28px rgba(15,23,42,.06);
+    margin-top:18px;
+  }
+
+  .crm-dup-head{
+    padding:14px 16px;
+    background:#fff7ed;
+    color:#9a3412;
+    font-weight:800;
+    border-bottom:1px solid rgba(15,23,42,.08);
+  }
+
+  .crm-dup-body{
+    padding:16px;
+    display:grid;
+    gap:14px;
+  }
+
+  .crm-dup-item{
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:16px;
+    padding:14px;
+    background:#fff;
+  }
+
+  .crm-dup-name{
+    font-weight:800;
+    color:#0f172a;
+  }
+
+  .crm-dup-meta{
+    margin-top:4px;
+    color:#475569;
+    font-size:.94rem;
+  }
+
+  .crm-no-dni{
+    border-radius:18px;
+    border:1px solid rgba(15,23,42,.08);
+    background:linear-gradient(135deg,#fffaf0,#ffffff);
+    box-shadow:0 12px 28px rgba(15,23,42,.05);
+    padding:16px;
+    margin-top:18px;
+  }
+
+  .crm-no-dni-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:14px;
+  }
+
+  .crm-contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:14px;
+  }
+
+  .crm-contact-card{
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:16px;
+    padding:14px;
+    background:#fff;
+  }
+
+  .crm-contact-card h6{
+    margin:0 0 6px;
+    font-weight:800;
+    color:#0f172a;
+  }
+
+  .crm-contact-card .small{
+    color:#64748b;
+  }
+
+  @media (max-width: 768px){
+    .crm-step-grid,
+    .crm-no-dni-grid,
+    .crm-contact-grid{
+      grid-template-columns:1fr;
+    }
+    .crm-step-head{
+      flex-direction:column;
+      align-items:flex-start;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <!-- Spinner -->
+  <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="container-fluid bg-upeu px-5 d-none d-lg-block">
+    <div class="row gx-0 align-items-center" style="height: 45px;">
+      <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+        <span class="text-warning me-4 fw-bold">Universidad Peruana Unión | Sede Juliaca</span>
+      </div>
+      <div class="col-lg-4 text-center text-lg-end">
+        <span class="text-warning me-4 fw-bold">Citas Psicológicas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="../../index.html">
+        <img src="../../img/logo.png" alt="Logo" class="logo-img">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="fa fa-bars"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0">
+          <a href="../../index.html" class="nav-item nav-link active">Inicio</a>
+          <a href="#consultas" class="nav-item nav-link">Consultas</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+      <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Citas Psicológicas</h3>
+      <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+        <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+        <li class="breadcrumb-item active text-primary">Rutas de Entrevista</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div id="consultas" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-7">
+        <div class="card p-4 shadow-sm">
+          <h5 class="mb-3 text-center">Consulta tu cita psicológica</h5>
+
+          <div class="row g-2 align-items-end">
+            <div class="col-sm-7">
+              <label class="form-label">DNI del postulante</label>
+              <input id="dniInput"
+                type="text"
+                inputmode="numeric"
+                pattern="\d{8}"
+                maxlength="8"
+                class="form-control"
+                placeholder="Ingresa tu DNI (8 dígitos)" />
+            </div>
+            <div class="col-sm-5 d-flex gap-2">
+              <button id="btnBuscarDNI" class="btn btn-primary flex-fill">Mostrar ruta(s)</button>
+            </div>
+          </div>
+
+          <!-- Banner + lista -->
+          <div id="bannerRuta" class="d-none mt-3"></div>
+
+          <!-- Panel detalle -->
+          <div id="mediaRuta" class="mb-3"></div>
+
+          <!-- Tips (el JS lo oculta cuando abre detalle) -->
+          <div id="tipsRuta" class="mb-2 d-none"></div>
+
+          <!-- ✅ Texto final: neutro (o bórralo si ya no usas OSRM) -->
+          <div class="small-muted">
+            Asiste; según los pasos correspondientes Paso 1 luego Paso 2, llega con anticipación a tu entrevista. YA QUE NO HAY REPROGRAMACIONES
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+        <!-- Footer Start -->
+        <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-white mb-4"><i class="fas fa-star-of-life me-3"></i>FJ - Admisión</h4>
+                        <p><i class="far fa-clock me-2"></i><strong>Horario de Atención</strong></p>
+                        <p><i class="far fa-calendar-alt me-2"></i>Lun - Jue: 8:30 a.m. - 12:30 p.m.<br>2:00 p.m. - 6:00 p.m.</p>
+                        <p><i class="far fa-calendar-alt me-2"></i>Vie: 8:00 a.m. - 1:00 p.m.</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+        
+        <!-- Copyright Start -->
+        <div class="container-fluid copyright py-4">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-6 text-center text-md-start mb-md-0">
+                        <span class="text-white"><a href="#"><i class="fas fa-copyright text-light me-2"></i>Admisión</a>, All right reserved 2025.</span>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+        <!-- Copyright End -->
+
+        <!-- Back to Top -->
+            <a href="#" class="btn btn-primary btn-lg-square back-to-top">
+                <i class="fa fa-arrow-up"></i>
+            </a>
+
+  <!-- JS Libraries -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../lib/wow/wow.min.js"></script>
+  <script src="../../lib/easing/easing.min.js"></script>
+  <script src="../../lib/waypoints/waypoints.min.js"></script>
+  <script src="../../lib/owlcarousel/owl.carousel.min.js"></script>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/sedes_psico.js?v=3"></script>
+  <script src="../../js/rutas_psico_mysql.js?v=3"></script>
+    
+</body>
+</html>

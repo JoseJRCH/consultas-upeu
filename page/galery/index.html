@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K22RCXFKZC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K22RCXFKZC');
+  </script>
+
+  <meta charset="utf-8">
+  <title>Galeria CEPRE – UPeU</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="cepre, galería, recuerdos, fotos, videos, upeu juliaca" name="keywords">
+  <meta content="Galería de recuerdos CEPRE UPeU en orden cronológico con fotos y videos." name="description">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icon Font Stylesheet -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Libraries Stylesheet -->
+  <link href="../../lib/animate/animate.min.css" rel="stylesheet">
+  <link href="../../lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="../../css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Template Stylesheet -->
+  <link href="../../css/style.css" rel="stylesheet">
+
+  <!-- ✅ lightGallery CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/css/lightgallery-bundle.min.css">
+
+  <!-- ✅ CSS de esta galería -->
+  <link href="../../css/galeria-lg.css?v=2" rel="stylesheet">
+
+  <style>
+    /* Header breadcrumb como tu plantilla */
+    .bg-breadcrumb { position: relative; overflow: hidden; }
+    .bg-breadcrumb::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.45));
+    }
+    .bg-breadcrumb .display-3{
+      letter-spacing:.5px;
+      text-shadow:0 8px 24px rgba(0,0,0,.35);
+      animation:fadeUp .8s ease both;
+    }
+    @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+
+<body>
+  <!-- Spinner -->
+  <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <div class="container-fluid bg-upeu px-5 d-none d-lg-block">
+    <div class="row gx-0 align-items-center" style="height: 45px;">
+      <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+        <span class="text-warning me-4 fw-bold">Universidad Peruana Unión | Sede Juliaca</span>
+      </div>
+      <div class="col-lg-4 text-center text-lg-end">
+        <span class="text-warning me-4 fw-bold">CEPRE – Recuerdos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="../../index.html">
+        <img src="../../img/logo.png" alt="Logo" class="logo-img">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="fa fa-bars"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0">
+          <a href="../../index.html" class="nav-item nav-link">Inicio</a>
+          <a href="#recuerdos" class="nav-item nav-link active">Galeria</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px;">
+      <h3 class="text-white display-3 mb-4 wow fadeInDown" data-wow-delay="0.1s">Recuerdos CEPRE</h3>
+      <ol class="breadcrumb justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+        <li class="breadcrumb-item"><a href="../../index.html">Inicio</a></li>
+        <li class="breadcrumb-item active text-primary">Galería</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div id="recuerdos" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-11">
+        <div class="card p-4 shadow-sm galeria-wrap">
+
+          <!-- ✅ Topbar compacta (sin repetir el título grande) -->
+          <div class="galeria-topbar d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="galeria-icon">📸</span>
+              <div>
+                <div class="galeria-subtitle">Fotos y videos CEPRE</div>
+                <div class="galeria-meta">
+                  <span class="badge bg-primary">Total: <span id="totalCount">0</span></span>
+                  <span class="badge bg-info text-dark">Mostrando: <span id="rangeLabel">0</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="galeria-actions d-flex align-items-center gap-2">
+              <span class="text-muted small" id="pageLabel">Página 1</span>
+            </div>
+          </div>
+
+          <hr class="my-3">
+
+          <!-- ✅ Contenedor lightGallery -->
+          <div class="gallery-container d-flex flex-wrap align-items-center justify-content-center" id="gallery-container"></div>
+
+          <!-- ✅ Paginación -->
+          <div class="d-flex flex-column flex-md-row align-items-center justify-content-end gap-2 mt-4">
+            <div class="d-flex gap-2">
+              <button id="btnPrev" class="btn btn-outline-secondary" type="button">← Anterior</button>
+              <button id="btnNext" class="btn btn-outline-primary" type="button">Siguiente →</button>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Start -->
+  <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-md-6 col-lg-6 col-xl-3">
+          <div class="footer-item d-flex flex-column">
+            <h4 class="text-white mb-4"><i class="fas fa-star-of-life me-3"></i>FJ - Admisión</h4>
+            <p><i class="far fa-clock me-2"></i><strong>Horario de Atención</strong></p>
+            <p><i class="far fa-calendar-alt me-2"></i>Lun - Jue: 8:30 a.m. - 12:30 p.m.<br>2:00 p.m. - 6:00 p.m.</p>
+            <p><i class="far fa-calendar-alt me-2"></i>Vie: 8:00 a.m. - 1:00 p.m.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Footer End -->
+
+  <div class="container-fluid copyright py-4">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-md-0">
+          <span class="text-white">
+            <a href="#"><i class="fas fa-copyright text-light me-2"></i>Admisión</a>, All right reserved 2025.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-primary btn-lg-square back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </a>
+
+  <!-- JS Libraries -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../lib/wow/wow.min.js"></script>
+  <script src="../../lib/easing/easing.min.js"></script>
+  <script src="../../lib/waypoints/waypoints.min.js"></script>
+  <script src="../../lib/owlcarousel/owl.carousel.min.js"></script>
+
+  <!-- Template base -->
+  <script src="../../js/main.js"></script>
+
+  <!-- ✅ lightGallery JS + plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/lightgallery.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/thumbnail/lg-thumbnail.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/zoom/lg-zoom.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightgallery@2.7.2/plugins/video/lg-video.umd.min.js"></script>
+
+  <!-- ✅ Tu JS -->
+  <script src="../../js/galeria-lg.js?v=2"></script>
+</body>
+</html>

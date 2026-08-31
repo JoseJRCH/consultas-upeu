@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+              <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K22RCXFKZC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-K22RCXFKZC');
+  </script>
+    <meta charset="utf-8">
+    <title>Campus Virtual 3D – UPeU</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Fuentes / Iconos igual que el resto del sitio -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Bootstrap + estilos generales del proyecto -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+    <style>
+:root {
+    --upeu-blue: #003a70;
+    --upeu-yellow: #ffc800;
+    --upeu-light: #f6f8fc;
+}
+
+body {
+    background: var(--upeu-light);
+    font-family: "Open Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.navbar-brand img {
+    height: 42px;
+}
+
+/* ============================
+    HERO
+============================ */
+.hero-campus {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 20px 20px;
+}
+
+.hero-campus h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #002f6c;
+    margin-bottom: 15px;
+}
+
+.hero-campus p {
+    font-size: 1.05rem;
+    color: #6c757d;
+    margin-bottom: 0;
+}
+
+/* ============================
+    CARD PRINCIPAL
+============================ */
+/* Aquí corregimos: tu HTML usa .card-campus-main */
+.card-campus-main {
+    border-radius: 15px;
+    padding: 25px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Video */
+.preview-wrapper {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+}
+
+.preview-video {
+    width: 100%;
+    height: 260px;
+    border: none;
+    border-radius: 12px;
+}
+
+/* ============================
+    SIDE CARDS
+============================ */
+.campus-side-card {
+    background: #f2f9ff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+}
+
+.campus-side-card h6 {
+    font-weight: 600;
+    color: var(--upeu-blue);
+}
+
+/* Botón principal */
+.campus-main-btn {
+    border-radius: 999px;
+    font-weight: 600;
+    padding-block: 0.9rem;
+    background: #02a9d8;
+    border: none;
+    color: #fff;
+}
+
+.campus-main-btn:hover {
+    background: #0180a5;
+}
+
+/* ============================
+    CARDS SECUNDARIAS
+============================ */
+.card-campus-secondary {
+    border-radius: 18px;
+    border: none;
+    background: #ffffff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+}
+
+.card-campus-secondary h5 {
+    font-weight: 600;
+    color: #12213b;
+}
+
+.step-list li::marker {
+    color: var(--upeu-blue);
+    font-weight: bold;
+}
+
+/* Iconos controles */
+.controls-icon {
+    font-size: 1.6rem;
+}
+
+/* FAQ */
+.faq-header button {
+    font-weight: 500;
+}
+
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #e8f2ff;
+    color: var(--upeu-blue);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.navbar-nav .nav-link {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+
+
+/* ============================
+    RESPONSIVE
+============================ */
+@media (max-width: 768px) {
+    .card-campus-main {
+        padding: 18px;
+    }
+
+    .hero-campus {
+        padding-top: 28px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR similar al index -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0">
+        <a class="navbar-brand" href="/index.html">
+            <img src="/img/logo.png" alt="UPeU">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="fa fa-bars"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto py-0">
+                <a href="/index.html" class="nav-item nav-link">Inicio</a>
+                <a href="../campus-virtual/" class="nav-item nav-link active">Campus Virtual</a>
+                <a href="/index.html#consultas" class="nav-item nav-link">Consultas</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+<div class="container pt-4 pb-5">
+
+        <!-- HERO -->
+        <section class="hero-campus">
+            <div class="hero-pill mb-3">
+                <i class="bi bi-vr"></i> Campus Virtual · Experiencia 3D
+            </div>
+            <h1 class="mb-2">Explora el Campus Virtual 3D de la UPeU</h1>
+            <p>
+                Recorre el campus, conoce los espacios y vive la experiencia universitaria
+                en un entorno interactivo desarrollado en Spatial.
+            </p>
+        </section>
+
+        <!-- TARJETA PRINCIPAL: video + botones -->
+        <section class="mb-4">
+            <div class="card card-campus-main p-4">
+                <div class="row g-4 align-items-stretch">
+                    <!-- Video / preview -->
+                    <div class="col-md-6">
+                        <div class="preview-wrapper mb-2">
+                            <iframe class="preview-video"
+                                src="https://www.youtube.com/embed/Efr_Iet4Iws?rel=0"
+                                title="Tutorial Campus Virtual UPeU"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="small text-muted mb-0">
+                            Mira este breve tutorial para aprender a entrar y moverte dentro del entorno 3D.
+                        </p>
+                    </div>
+
+                    <!-- Lado derecho: info según dispositivo -->
+                    <div class="col-md-6">
+                        <div id="alerta-dispositivo" class="alert mb-3 d-none small"></div>
+
+                        <!-- Bloque PC -->
+                        <div id="acciones-pc" class="d-none">
+                            <div class="campus-side-card mb-3">
+                                <h6 class="mb-1">
+                                    <i class="bi bi-laptop me-2"></i>Estás en una computadora
+                                </h6>
+                                <p class="small mb-1">
+                                    Entra al campus directamente desde tu navegador.
+                                </p>
+                                <p class="small mb-0">
+                                    <strong>Recomendado:</strong> Google Chrome o Microsoft Edge.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                class="btn btn-primary w-100 campus-main-btn mb-2"
+                                onclick="window.open('https://www.spatial.io/s/Espacio-De-publicidad-UPEU-2026-1-69024f7fb4c00abb987efb24?share=3251879133273874113','_blank')">
+                                🚀 Entrar al Campus Virtual (Navegador)
+                            </button>
+
+                            <ul class="small text-muted mb-0 ps-3">
+                                <li>Conexión sugerida: al menos 10 Mbps.</li>
+                                <li>Cierra otras pestañas para mejor rendimiento.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Bloque Móvil -->
+                        <div id="acciones-movil" class="d-none">
+                            <div class="campus-side-card mb-3">
+                                <h6 class="mb-1">
+                                    <i class="bi bi-phone me-2"></i>Estás en un dispositivo móvil
+                                </h6>
+                                <p class="small mb-1">
+                                    Puedes usar la versión web o la app oficial de Spatial.
+                                </p>
+                                <p class="small mb-0 text-muted">
+                                    Para una experiencia más fluida, usamos la app.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                class="btn btn-success w-100 campus-main-btn mb-2"
+                                onclick="window.open('https://www.spatial.io/s/Espacio-De-publicidad-UPEU-2026-1-69024f7fb4c00abb987efb24?share=3251879133273874113','_blank')">
+                                🌐 Abrir versión Web
+                            </button>
+
+                            <button type="button"
+                                class="btn btn-outline-primary w-100 mb-2"
+                                onclick="window.open('https://www.spatial.io/s/Espacio-De-publicidad-UPEU-2026-1-69024f7fb4c00abb987efb24?share=3251879133273874113','_blank')">
+                                📲 Abrir en App de Spatial
+                            </button>
+
+                            <p class="small text-muted mb-0">
+                                Si estás en Android, también puedes buscar <strong>“Spatial”</strong>
+                                en Google Play.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TARJETAS SECUNDARIAS -->
+        <section class="mb-4">
+            <div class="row g-4">
+                <!-- Cómo ingresar -->
+                <div class="col-md-6">
+                    <div class="card card-campus-secondary p-4 h-100">
+                        <h5 class="mb-3">🔑 ¿Cómo ingresar al Campus?</h5>
+                        <ol class="step-list small mb-0 ps-3">
+                            <li>Elige si estás en <strong>computadora</strong> o <strong>celular</strong>.</li>
+                            <li>Haz clic en el botón de acceso correspondiente.</li>
+                            <li>Si es la primera vez, acepta los permisos que pida Spatial.</li>
+                            <li>Crea tu avatar (opcional) o entra como invitado.</li>
+                            <li>Usa los controles básicos para moverte por el campus.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Controles básicos -->
+                <div class="col-md-6">
+                    <div class="card card-campus-secondary p-4 h-100">
+                        <h5 class="mb-3">🎮 Controles básicos</h5>
+
+                        <div class="d-flex mb-3">
+                            <div class="me-3 controls-icon">💻</div>
+                            <div class="small">
+                                <strong>En computadora:</strong>
+                                <ul class="mb-1 ps-3">
+                                    <li>W, A, S, D para moverte.</li>
+                                    <li>Mouse para girar la cámara.</li>
+                                    <li>Barra espaciadora para saltar (si está habilitado).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="d-flex">
+                            <div class="me-3 controls-icon">📱</div>
+                            <div class="small">
+                                <strong>En celular:</strong>
+                                <ul class="mb-0 ps-3">
+                                    <li>Arrastra el dedo para mirar alrededor.</li>
+                                    <li>Usa los joysticks virtuales para moverte.</li>
+                                    <li>Mantén el dispositivo en horizontal para mejor visión.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section>
+            <div class="card card-campus-secondary p-4">
+                <h5 class="mb-3">❓ Preguntas frecuentes</h5>
+
+                <div class="accordion" id="faqCampus">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header faq-header" id="faq1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faq1Collapse">
+                                ¿Necesito una cuenta para entrar?
+                            </button>
+                        </h2>
+                        <div id="faq1Collapse" class="accordion-collapse collapse" data-bs-parent="#faqCampus">
+                            <div class="accordion-body small">
+                                No es obligatorio. Puedes entrar como invitado si la experiencia está configurada como
+                                pública. Sin embargo, crear una cuenta en Spatial te permite guardar tu avatar y
+                                preferencias.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header faq-header" id="faq2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faq2Collapse">
+                                ¿Qué pasa si se ve muy lento o se traba?
+                            </button>
+                        </h2>
+                        <div id="faq2Collapse" class="accordion-collapse collapse" data-bs-parent="#faqCampus">
+                            <div class="accordion-body small">
+                                Cierra otras aplicaciones o pestañas, verifica tu conexión a internet
+                                y, si estás en celular, prueba usando la app de Spatial. También puedes bajar la
+                                calidad gráfica desde las opciones del entorno.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header faq-header" id="faq3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#faq3Collapse">
+                                ¿Este campus se usa para clases oficiales?
+                            </button>
+                        </h2>
+                        <div id="faq3Collapse" class="accordion-collapse collapse" data-bs-parent="#faqCampus">
+                            <div class="accordion-body small">
+                                Por ahora es una experiencia de exploración y orientación. Cualquier actividad
+                                académica oficial se comunicará por los canales formales de la UPeU (correo, Aula
+                                Virtual, etc.).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Detectar móvil vs PC
+        const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+        const alerta = document.getElementById("alerta-dispositivo");
+        const accionesPC = document.getElementById("acciones-pc");
+        const accionesMovil = document.getElementById("acciones-movil");
+
+        if (esMovil) {
+            alerta.classList.remove("d-none");
+            alerta.classList.add("alert-warning");
+            alerta.innerHTML = "📱 Estás usando un dispositivo móvil. Te recomendamos usar la app de Spatial para una mejor experiencia.";
+            accionesMovil.classList.remove("d-none");
+        } else {
+            alerta.classList.remove("d-none");
+            alerta.classList.add("alert-info");
+            alerta.innerHTML = "💻 Estás en una computadora. Puedes entrar al campus directamente desde tu navegador.";
+            accionesPC.classList.remove("d-none");
+        }
+    </script>
+
+</body>
+  <!-- Footer Start -->
+  <div class="container-fluid footer py-5 wow fadeIn" data-wow-delay="0.2s">
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-md-6 col-lg-6 col-xl-3">
+          <div class="footer-item d-flex flex-column">
+            <h4 class="text-white mb-4"><i class="fas fa-star-of-life me-3"></i>FJ - Admisión</h4>
+            <p><i class="far fa-clock me-2"></i><strong>Horario de Atención</strong></p>
+            <p><i class="far fa-calendar-alt me-2"></i>Lun - Jue: 8:30 a.m. - 12:30 p.m.<br>2:00 p.m. - 6:00 p.m.</p>
+            <p><i class="far fa-calendar-alt me-2"></i>Vie: 8:00 a.m. - 1:00 p.m.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Footer End -->
+
+  <div class="container-fluid copyright py-4">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6 text-center text-md-start mb-md-0">
+          <span class="text-white">
+            <a href="#"><i class="fas fa-copyright text-light me-2"></i>Admisión</a>, All right reserved 2025.
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-primary btn-lg-square back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </a>
+</html>

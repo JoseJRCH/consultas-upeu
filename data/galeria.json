@@ -1,0 +1,68 @@
+[
+  {
+    "id": "test-001",
+    "title": "Culto Sabatico",
+    "date": "2026-01-01",
+    "cycle": "Verano 2026",
+    "campus": "Juliaca",
+    "type": "image",
+    "src": "../../img/cpfotos/culto.jpeg",
+    "thumb": "../../img/cpfotos/culto.jpeg",
+    "desc": "Reunion de Jovenes"
+  },
+  {
+    "id": "test-002",
+    "title": "Deporte Cepre",
+    "date": "2026-01-22",
+    "cycle": "Verano 2026",
+    "campus": "Juliaca",
+    "type": "image",
+    "src": "../../img/cpfotos/deporte-2.jpeg",
+    "thumb": "../../img/cpfotos/deporte-2.jpeg",
+    "desc": "Futsal Varones"
+  },
+  {
+    "id": "test-003",
+    "title": "Deporte Cepre",
+    "date": "2026-01-22",
+    "cycle": "Verano 2026",
+    "campus": "Juliaca",
+    "type": "image",
+    "src": "../../img/cpfotos/deporte.jpeg",
+    "thumb": "../../img/cpfotos/deporte.jpeg",
+    "desc": "Voley Damas"
+  },
+  {
+    "id": "test-004",
+    "title": "Examen Cepre",
+    "date": "2026-01-23",
+    "cycle": "Verano 2026",
+    "campus": "Juliaca",
+    "type": "image",
+    "src": "../../img/cpfotos/examen-1.jpeg",
+    "thumb": "../../img/cpfotos/examen-1.jpeg",
+    "desc": "Primer Simulacro Cepre"
+  },
+  {
+    "id": "test-005",
+    "title": "Examen Cepre",
+    "date": "2026-01-23",
+    "cycle": "Verano 2026",
+    "campus": "Juliaca",
+    "type": "image",
+    "src": "../../img/cpfotos/examen.jpeg",
+    "thumb": "../../img/cpfotos/examen.jpeg",
+    "desc": "Primer Simulacro Cepre"
+  },
+  {
+    "id": "test-006",
+    "title": "Universidad Peruana Unión",
+    "date": "",
+    "cycle": "Verano 2026",
+    "campus": "Juliaca",
+    "type": "image",
+    "src": "../../img/cpfotos/upeu.jpeg",
+    "thumb": "../../img/cpfotos/upeu.jpeg",
+    "desc": "Edificio Central."
+  }
+]

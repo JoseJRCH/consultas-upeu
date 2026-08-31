@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google tag -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K22RCXFKZC"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-K22RCXFKZC");
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lugar y fecha de examen | UPeU Juliaca</title>
+
+  <meta
+    name="description"
+    content="Consulta de lugar, laboratorio, turno, fecha y hora del Examen General de Admisión UPeU Juliaca."
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="data:,">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+  >
+
+  <!-- Rutas absolutas para evitar errores al mover la página -->
+  <link rel="stylesheet" href="/lib/animate/animate.min.css?v=20260718-01">
+  <link rel="stylesheet" href="/lib/owlcarousel/assets/owl.carousel.min.css?v=20260718-01">
+  <link rel="stylesheet" href="/css/bootstrap.min.css?v=20260718-01">
+  <link rel="stylesheet" href="/css/style.css?v=20260718-01">
+
+  <style>
+    :root {
+      --upeu-navy: #0d3f78;
+      --upeu-blue: #0b67b2;
+      --upeu-cyan: #13afd0;
+      --upeu-ink: #17324d;
+      --upeu-muted: #607387;
+      --upeu-line: #dbe5ef;
+      --upeu-soft: #f5f8fb;
+      --upeu-success: #16865a;
+    }
+
+    .consulta-card {
+      border: 0;
+      border-radius: 1.25rem;
+      overflow: hidden;
+    }
+
+    .consulta-card .card-body {
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    #dniInput {
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+
+    #resultado {
+      scroll-margin-top: 1rem;
+    }
+
+    .alert-ordenado {
+      padding: .9rem 1rem;
+      border-radius: .9rem;
+      color: var(--upeu-navy);
+      background: #edf6ff;
+      border: 1px solid #cfe6fb;
+    }
+
+    /* Tarjeta principal */
+    .exam-result-card {
+      overflow: hidden;
+      color: var(--upeu-ink);
+      background: #ffffff;
+      border: 1px solid #d7e2ec;
+      border-radius: 1.15rem;
+      box-shadow: 0 1rem 2.5rem rgba(12, 52, 92, .14);
+    }
+
+    .exam-result-header {
+      position: relative;
+      padding: 1.35rem 1.35rem 1.25rem;
+      color: #ffffff;
+      background:
+        radial-gradient(
+          circle at 95% 0%,
+          rgba(255, 255, 255, .18),
+          transparent 34%
+        ),
+        linear-gradient(135deg, #0c3f79 0%, #0b65ae 100%);
+    }
+
+    .exam-result-header::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      bottom: -70px;
+      width: 180px;
+      height: 180px;
+      border: 28px solid rgba(255, 255, 255, .07);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .exam-status-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .85rem;
+    }
+
+    .exam-status {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .38rem .72rem;
+      border: 1px solid rgba(255, 255, 255, .34);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .13);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .exam-status-dot {
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      background: #73e7b3;
+      box-shadow: 0 0 0 .22rem rgba(115, 231, 179, .18);
+    }
+
+    .exam-type-badge {
+      padding: .38rem .68rem;
+      color: var(--upeu-navy);
+      background: #ffffff;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .035em;
+    }
+
+    .exam-header-kicker {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 .2rem;
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      opacity: .78;
+    }
+
+    .exam-student-name {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: #ffffff;
+      font-family: "Open Sans", sans-serif;
+      font-size: clamp(1.2rem, 4vw, 1.65rem);
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -.015em;
+    }
+
+    .exam-career {
+      position: relative;
+      z-index: 1;
+      margin: .35rem 0 0;
+      font-size: .88rem;
+      opacity: .88;
+    }
+
+    .exam-header-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      margin-top: 1rem;
+    }
+
+    .exam-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .38rem;
+      padding: .42rem .7rem;
+      border-radius: .7rem;
+      background: rgba(255, 255, 255, .13);
+      border: 1px solid rgba(255, 255, 255, .22);
+      font-size: .78rem;
+      font-weight: 650;
+    }
+
+    .exam-result-body {
+      padding: 1.2rem;
+      background: #ffffff;
+    }
+
+    /* Flujo correlativo */
+    .exam-flow {
+      position: relative;
+    }
+
+    .exam-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.35rem minmax(0, 1fr);
+      gap: .85rem;
+      padding-bottom: 1.15rem;
+    }
+
+    .exam-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .exam-step:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: 2.2rem;
+      bottom: -.05rem;
+      left: 1.13rem;
+      width: 2px;
+      background: linear-gradient(
+        to bottom,
+        #b7d5ee,
+        #dce8f2
+      );
+    }
+
+    .exam-step-marker {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--upeu-blue), var(--upeu-cyan));
+      border: 4px solid #edf6fc;
+      border-radius: 50%;
+      box-shadow: 0 .3rem .8rem rgba(11, 103, 178, .22);
+      font-size: .84rem;
+      font-weight: 800;
+    }
+
+    .exam-step-content {
+      min-width: 0;
+      padding: 1rem;
+      background: var(--upeu-soft);
+      border: 1px solid var(--upeu-line);
+      border-radius: 1rem;
+    }
+
+    .exam-section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: .8rem;
+      margin-bottom: .9rem;
+    }
+
+    .exam-section-kicker {
+      margin: 0 0 .1rem;
+      color: var(--upeu-blue);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .exam-section-title {
+      margin: 0;
+      color: var(--upeu-ink);
+      font-size: 1rem;
+      font-weight: 750;
+    }
+
+    .exam-section-text {
+      margin: .2rem 0 0;
+      color: var(--upeu-muted);
+      font-size: .79rem;
+      line-height: 1.45;
+    }
+
+    /* Datos */
+    .exam-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .7rem;
+    }
+
+    .exam-detail-item {
+      min-width: 0;
+      padding: .78rem .82rem;
+      background: #ffffff;
+      border: 1px solid #dce6ef;
+      border-radius: .8rem;
+    }
+
+    .exam-detail-label {
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+      margin-bottom: .26rem;
+      color: #6c8094;
+      font-size: .66rem;
+      font-weight: 800;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+    }
+
+    .exam-detail-value {
+      color: var(--upeu-ink);
+      font-size: .87rem;
+      font-weight: 750;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    /* Imagen */
+    .exam-location-summary {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: .8rem;
+      padding: .72rem .8rem;
+      background: #ffffff;
+      border: 1px solid #dce6ef;
+      border-radius: .8rem;
+    }
+
+    .exam-location-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      color: #ffffff;
+      background: var(--upeu-blue);
+      border-radius: .7rem;
+      font-size: 1rem;
+    }
+
+    .exam-location-name {
+      margin: 0;
+      color: var(--upeu-ink);
+      font-size: .9rem;
+      font-weight: 750;
+    }
+
+    .exam-location-help {
+      margin: .12rem 0 0;
+      color: var(--upeu-muted);
+      font-size: .73rem;
+    }
+
+    .mapa-referencia-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1300 / 511;
+      object-fit: contain;
+      background: #eaf0f5;
+      border: 1px solid #d3dee8;
+      border-radius: .85rem;
+    }
+
+    .map-action {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: .72rem;
+    }
+
+    .map-action .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border-radius: .7rem;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    #mapaModalImg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(100vh - 145px);
+      object-fit: contain;
+      background: #eef3f8;
+    }
+
+    /* Indicaciones profesionales */
+    .exam-guidance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+
+    .exam-guidance-card {
+      min-width: 0;
+      padding: .95rem;
+      background: #ffffff;
+      border: 1px solid #dbe5ef;
+      border-radius: .9rem;
+      box-shadow: 0 .2rem .7rem rgba(12, 52, 92, .05);
+    }
+
+    .exam-guidance-head {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: .72rem;
+    }
+
+    .exam-guidance-icon {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      color: var(--upeu-blue);
+      background: #eaf4fc;
+      border-radius: .62rem;
+      font-size: .9rem;
+    }
+
+    .exam-guidance-title {
+      margin: 0;
+      color: var(--upeu-ink);
+      font-size: .86rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .exam-guidance-list {
+      margin: 0;
+      padding-left: 1.05rem;
+      color: #3f5870;
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+
+    .exam-guidance-list li + li {
+      margin-top: .32rem;
+    }
+
+    .exam-prohibited {
+      margin-top: .8rem;
+      padding: .85rem .9rem;
+      color: #7a2f2f;
+      background: #fff5f5;
+      border: 1px solid #f0cccc;
+      border-radius: .85rem;
+    }
+
+    .exam-prohibited-head {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: .42rem;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .exam-prohibited-text {
+      margin: 0;
+      color: #684040;
+      font-size: .76rem;
+      line-height: 1.48;
+    }
+
+    .exam-confirmation-strip {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .65rem;
+      align-items: start;
+      margin-top: .8rem;
+      padding: .82rem .9rem;
+      color: #2f5e4c;
+      background: #eef8f3;
+      border: 1px solid #cee8db;
+      border-radius: .85rem;
+      font-size: .76rem;
+      line-height: 1.45;
+    }
+
+    .exam-confirmation-strip i {
+      margin-top: .12rem;
+      color: var(--upeu-success);
+      font-size: .95rem;
+    }
+
+    .website-field {
+      position: absolute !important;
+      left: -10000px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    @media (max-width: 575.98px) {
+      .exam-result-header {
+        padding: 1.15rem 1rem;
+      }
+
+      .exam-result-body {
+        padding: .9rem;
+      }
+
+      .exam-step {
+        grid-template-columns: 2rem minmax(0, 1fr);
+        gap: .65rem;
+      }
+
+      .exam-step-marker {
+        width: 2rem;
+        height: 2rem;
+        border-width: 3px;
+      }
+
+      .exam-step:not(:last-child)::before {
+        top: 1.95rem;
+        left: .96rem;
+      }
+
+      .exam-step-content {
+        padding: .82rem;
+      }
+
+      .exam-details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .exam-status-row {
+        align-items: flex-start;
+      }
+
+      .exam-type-badge {
+        white-space: nowrap;
+      }
+
+      .map-action {
+        justify-content: stretch;
+      }
+
+      .map-action .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .exam-guidance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-dialog {
+        margin: .5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div
+    id="spinner"
+    class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+  >
+    <div
+      class="spinner-border text-primary"
+      style="width: 3rem; height: 3rem"
+      role="status"
+      aria-label="Cargando"
+    ></div>
+  </div>
+
+  <div class="container-fluid bg-upeu px-5 d-none d-lg-block">
+    <div class="row gx-0 align-items-center" style="height: 45px">
+      <div class="col-lg-8 text-center text-lg-start">
+        <span class="text-warning fw-bold">
+          Universidad Peruana Unión - Admisión | Campus Juliaca
+        </span>
+      </div>
+
+      <div class="col-lg-4 text-center text-lg-end">
+        <span class="text-warning fw-bold">
+          Plataforma de Consultas
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <nav
+    class="navbar navbar-expand-lg navbar-light bg-white px-4 px-lg-5 py-3 py-lg-0"
+    aria-label="Navegación principal"
+  >
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/index.html">
+        <img
+          src="/img/logo.png?v=20260718-01"
+          alt="Universidad Peruana Unión"
+          class="logo-img"
+        >
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+      >
+        <span class="fa fa-bars" aria-hidden="true"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto py-0">
+          <a href="/index.html" class="nav-item nav-link">Inicio</a>
+          <a href="#consultas" class="nav-item nav-link active">Consultas</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container-fluid bg-breadcrumb">
+    <div class="container text-center py-5" style="max-width: 900px">
+      <h1 class="text-white display-4 mb-4">
+        Lugar y fecha de examen
+      </h1>
+
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item">
+          <a href="/index.html">Inicio</a>
+        </li>
+        <li class="breadcrumb-item active text-primary" aria-current="page">
+          Examen General
+        </li>
+      </ol>
+    </div>
+  </header>
+
+  <main id="consultas" class="container py-5">
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-9 col-lg-7">
+        <section class="card consulta-card shadow-sm">
+          <div class="card-body bg-light">
+            <div
+              class="d-flex justify-content-between align-items-center gap-3 flex-wrap mb-4"
+            >
+              <div>
+                <h2 class="h4 mb-1">Consulta tu programación</h2>
+                <p class="text-muted mb-0">
+                  Ingresa tu DNI para conocer tu lugar, laboratorio, fecha y turno.
+                </p>
+              </div>
+
+              <a href="/index.html" class="btn btn-sm btn-outline-primary">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                Regresar
+              </a>
+            </div>
+
+            <div class="alert alert-info mb-4" role="note">
+              <div class="d-flex align-items-start">
+                <i
+                  class="bi bi-info-circle-fill me-3 fs-4"
+                  aria-hidden="true"
+                ></i>
+
+                <p class="mb-0 small">
+                  <strong>Importante:</strong>
+                  llega con 30 minutos de anticipación y presenta tu DNI físico.
+                </p>
+              </div>
+            </div>
+
+            <form id="consultaForm" novalidate>
+              <label for="dniInput" class="form-label fw-semibold">
+                Número de DNI
+              </label>
+
+              <input
+                type="text"
+                id="dniInput"
+                name="dni"
+                class="form-control form-control-lg mb-2"
+                placeholder="Ejemplo: 71540313"
+                inputmode="numeric"
+                pattern="[0-9]{8}"
+                maxlength="8"
+                minlength="8"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+                required
+              >
+
+              <div class="website-field" aria-hidden="true">
+                <label for="website">No completar</label>
+                <input
+                  type="text"
+                  id="website"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="form-text mb-3">
+                Escribe únicamente los 8 dígitos de tu DNI.
+              </div>
+
+              <button
+                id="buscarBtn"
+                class="btn btn-primary w-100 py-3"
+                type="submit"
+              >
+                <i class="bi bi-search me-2" aria-hidden="true"></i>
+                Buscar
+              </button>
+            </form>
+
+            <button
+              id="nuevaBusquedaBtn"
+              class="btn btn-outline-secondary w-100 d-none mt-3"
+              type="button"
+            >
+              <i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>
+              Nueva consulta
+            </button>
+
+            <div
+              id="resultado"
+              class="mt-4 d-none"
+              aria-live="polite"
+            ></div>
+
+            <noscript>
+              <div class="alert alert-danger mt-4">
+                Debes habilitar JavaScript para utilizar esta consulta.
+              </div>
+            </noscript>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container-fluid footer py-5">
+    <div class="container py-4">
+      <h4 class="text-white mb-0">
+        <i class="fas fa-star-of-life me-3" aria-hidden="true"></i>
+        Admisión UPeU Juliaca
+      </h4>
+    </div>
+  </footer>
+
+  <div class="container-fluid copyright py-4">
+    <div class="container">
+      <span class="text-white">
+        <i class="fas fa-copyright text-light me-2" aria-hidden="true"></i>
+        Admisión UPeU. Todos los derechos reservados.
+      </span>
+    </div>
+  </div>
+
+  <a
+    href="#"
+    class="btn btn-primary btn-lg-square back-to-top"
+    aria-label="Volver arriba"
+  >
+    <i class="fa fa-arrow-up" aria-hidden="true"></i>
+  </a>
+
+  <div
+    class="modal fade"
+    id="mapaModal"
+    tabindex="-1"
+    aria-labelledby="mapaModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="mapaModalTitle">
+            Ubicación referencial
+          </h2>
+
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+
+        <div class="modal-body text-center">
+          <img
+            id="mapaModalImg"
+            src=""
+            alt=""
+            class="img-fluid rounded"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"
+    defer
+  ></script>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"
+    defer
+  ></script>
+
+  <script src="/lib/wow/wow.min.js?v=20260718-01" defer></script>
+  <script src="/lib/easing/easing.min.js?v=20260718-01" defer></script>
+  <script src="/lib/waypoints/waypoints.min.js?v=20260718-01" defer></script>
+  <script src="/lib/owlcarousel/owl.carousel.min.js?v=20260718-01" defer></script>
+
+  <script src="/js/main.js?v=20260718-01" defer></script>
+  <script src="/js/examenes.js?v=20260718-01" defer></script>
+</body>
+</html>

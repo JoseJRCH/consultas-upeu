@@ -1,0 +1,159 @@
+/* Fondo suave tipo demo */
+.galeria-wrap {
+  background-image: linear-gradient(#e8f0ff 0%, white 52.08%);
+  border-radius: 16px;
+}
+
+/* ✅ Topbar compacta */
+.galeria-topbar {
+  background: rgba(255,255,255,.75);
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.galeria-icon {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e8f0ff;
+  border: 1px solid #dbe7ff;
+}
+
+.galeria-subtitle {
+  font-weight: 600;
+  color: #0e3481;
+  line-height: 1.2;
+}
+
+.galeria-meta {
+  margin-top: 6px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Contenedor */
+.gallery-container {
+  gap: 10px;
+  min-height: 220px;
+}
+
+/* Item card */
+.gallery-item {
+  width: 220px;
+  padding: 6px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,.9);
+  border: 1px solid #eef2f7;
+  transition: transform .12s ease, box-shadow .12s ease;
+  text-decoration: none;
+}
+
+.gallery-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+
+/* Imagen/Poster */
+.gallery-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+
+/* Badge tipo */
+.type-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.6);
+  color: #fff;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Wrap para overlay */
+.item-wrap { position: relative; }
+
+/* Responsive */
+@media (max-width: 520px) {
+  .gallery-item { width: 100%; }
+  .gallery-item img { height: 220px; }
+}
+
+/* === STORY CARDS (galería viva) === */
+
+.story-card {
+  width: 280px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #e9eef5;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0,0,0,.10);
+}
+
+.story-media {
+  position: relative;
+}
+
+.story-media img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.story-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.6);
+  color: #fff;
+}
+
+.story-body {
+  padding: 14px 16px 16px;
+}
+
+.story-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: #0e3481;
+  margin-bottom: 6px;
+}
+
+.story-meta {
+  font-size: 12px;
+  color: #6c757d;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.story-desc {
+  font-size: 13px;
+  color: #495057;
+  line-height: 1.4;
+}

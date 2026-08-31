@@ -1,0 +1,24 @@
+[27-Mar-2026 15:24:50 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: NO) in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php:31
+Stack trace:
+#0 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php(31): PDO->__construct('mysql:host=127....', 'root', Object(SensitiveParameterValue), Array)
+#1 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/api/auth/login.php(15): DB::conn()
+#2 {main}
+  thrown in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php on line 31
+[27-Mar-2026 15:34:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1045] Access denied for user 'TU_USUARIO_MYSQL'@'localhost' (using password: YES) in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php:31
+Stack trace:
+#0 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php(31): PDO->__construct('mysql:host=loca...', 'TU_USUARIO_MYSQ...', Object(SensitiveParameterValue), Array)
+#1 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/api/auth/login.php(15): DB::conn()
+#2 {main}
+  thrown in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php on line 31
+[03-Jul-2026 16:16:47 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1045] Access denied for user 'uukmkdknkh05c'@'localhost' (using password: NO) in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php:31
+Stack trace:
+#0 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php(31): PDO->__construct('mysql:host=loca...', 'uukmkdknkh05c', Object(SensitiveParameterValue), Array)
+#1 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/api/auth/login.php(15): DB::conn()
+#2 {main}
+  thrown in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php on line 31
+[03-Jul-2026 16:16:53 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [1045] Access denied for user 'uukmkdknkh05c'@'localhost' (using password: NO) in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php:31
+Stack trace:
+#0 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php(31): PDO->__construct('mysql:host=loca...', 'uukmkdknkh05c', Object(SensitiveParameterValue), Array)
+#1 /home/customer/www/consultas-admision.upeu.edu.pe/public_html/api/auth/login.php(15): DB::conn()
+#2 {main}
+  thrown in /home/customer/www/consultas-admision.upeu.edu.pe/public_html/app/bootstrap.php on line 31
